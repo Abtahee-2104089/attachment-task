@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --fg: #0a0e16;
+  --muted: #475568;
+  --border: #e4e8ee;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable atoms */
+.container-x { @apply mx-auto w-full max-w-container px-5 md:px-8; }
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2;
+}
+.btn-primary { @apply btn bg-accent-600 text-white hover:bg-accent-700; }
+.btn-secondary { @apply btn border border-ink-200 bg-white text-ink-800 hover:border-ink-300 hover:bg-ink-50; }
+.btn-ghost { @apply btn text-ink-700 hover:bg-ink-100; }
+.btn-donate { @apply btn bg-gold-500 text-ink-900 hover:bg-gold-400; }
+
+.card { @apply rounded-xl border border-ink-100 bg-white shadow-sm; }
+.card-pad { @apply p-6; }
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-600;
+}
+
+.section-title {
+  @apply text-3xl md:text-4xl font-bold tracking-tight text-ink-900;
+}
+
+.section-lead {
+  @apply mt-3 max-w-2xl text-base md:text-lg text-ink-500;
+}
+
+/* Section divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99,102,241,0.25), transparent);
+}

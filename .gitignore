@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.local
+.DS_Store
+*.log
+.vercel
+.turbo
+# Intentionally NOT ignoring convex/_generated — it is committed so CI can typecheck
+# without needing a live Convex deployment. Regenerate locally with `npx convex dev`.

@@ -1,0 +1,14 @@
+import { mutation, query } from "./_generated/server";
+import { v } from "convex/values";
+
+// Generate a one-time upload URL the browser can POST a file to.
+export const generateUploadUrl = mutation({
+  args: {},
+  handler: async (ctx) => await ctx.storage.generateUploadUrl(),
+});
+
+// Resolve a storage ID to its served URL.
+export const getUrl = query({
+  args: { storageId: v.id("_storage") },
+  handler: async (ctx, { storageId }) => await ctx.storage.getUrl(storageId),
+});
